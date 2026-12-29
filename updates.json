@@ -1,0 +1,18 @@
+{
+  "addons": {
+    "rediger-avec-claude@projets-perso.local": {
+      "updates": [
+        {
+          "version": "0.2.0",
+          "update_link": "https://github.com/kvarot/thunderbird-claude-releases/releases/download/v0.2.0/rediger-avec-claude-0.2.0.xpi",
+          "update_hash": "sha256:c07c4ae641c78ea0c2cbe36597032dfe6509f9f7a8993a3d8cf186db9568740d",
+          "applications": {
+            "gecko": {
+              "strict_min_version": "140.0"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
