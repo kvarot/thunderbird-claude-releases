@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Rédiger avec Claude",
+  "description": "Prépare une réponse dans ton style. Jamais d'envoi automatique.",
+  "version": "0.2.1",
+  "browser_specific_settings": {
+    "gecko": { "id": "rediger-avec-claude@projets-perso.local", "strict_min_version": "140.0", "update_url": "https://raw.githubusercontent.com/kvarot/thunderbird-claude-releases/main/updates.json" }
+  },
+  "permissions": ["accountsRead", "messagesRead", "compose", "storage"],
+  "host_permissions": ["https://api.anthropic.com/*"],
+  "background": { "scripts": ["src/fond.js"], "type": "module" },
+  "message_display_action": {
+    "default_title": "Rédiger avec Claude",
+    "default_label": "Rédiger avec Claude",
+    "default_icon": "icones/icone.svg"
+  },
+  "icons": { "64": "icones/icone.svg" },
+  "options_ui": { "page": "reglages/reglages.html", "open_in_tab": true },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.anthropic.com"
+  }
+}

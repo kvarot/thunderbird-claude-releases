@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Rédiger avec Claude</title><link rel="stylesheet" href="../commun.css"></head>
+<body>
+<h1>Rédiger avec Claude</h1>
+<section>
+  <strong id="sujet">Chargement…</strong>
+  <div id="infos" class="doux"></div>
+  <p id="rappel" class="rappel">Ce mail contient des informations sur un patient ? Ne l'envoie pas à Claude.</p>
+  <button id="resumer" disabled>Résumer</button>
+  <div id="resume" hidden><p id="texteResume" class="texte"></p><ul id="points"></ul></div>
+</section>
+<section>
+  <label for="consigne">Que veux-tu répondre ? (facultatif)</label>
+  <textarea id="consigne" rows="4" placeholder="Exemple : corrigé demain, agenda : oui"></textarea>
+  <div role="radiogroup" aria-label="Ton">
+    <label class="ligne"><input type="radio" name="ton" value="professionnel" checked> Pro</label>
+    <label class="ligne"><input type="radio" name="ton" value="amical"> Amical</label>
+  </div>
+  <details id="blocExemples" hidden>
+    <summary id="titreExemples"></summary>
+    <label><input type="checkbox" id="joindre" checked> Les joindre pour garder le même ton</label>
+    <div id="exemples"></div>
+  </details>
+  <p id="sansFiche" class="doux" hidden>Pas encore de fiche de style pour cette boîte. Crée-la dans les réglages.</p>
+  <button id="rediger" class="principal" disabled>Rédiger</button>
+  <button id="ouvrirReglages">Réglages</button>
+</section>
+<section id="proposition" hidden>
+  <h2><label for="brouillon">Proposition, modifiable</label></h2>
+  <textarea id="brouillon" rows="12"></textarea>
+  <div id="verifier" class="rappel" hidden><strong>À vérifier avant l'envoi</strong><ul id="listeVerifier"></ul></div>
+  <div class="actions" role="group" aria-label="Retouches">
+    <button class="retouche" data-demande="Plus court.">Plus court</button>
+    <button class="retouche" data-demande="Plus détaillé, sans ajouter de fait.">Plus détaillé</button>
+    <button class="retouche" data-demande="Plus chaleureux.">Plus chaleureux</button>
+    <button class="retouche" data-demande="Plus direct et plus ferme, en restant poli.">Plus ferme</button>
+  </div>
+  <label for="autre">Autre retouche</label>
+  <div class="actions"><input type="text" id="autre" placeholder="Exemple : propose un appel jeudi"><button id="appliquer">Appliquer</button><button id="annuler" hidden>Version précédente</button></div>
+  <label><input type="checkbox" id="aTous"> Répondre à tous</label>
+  <button id="ouvrir" class="principal">Ouvrir dans la réponse</button>
+</section>
+<p id="etat" class="etat fixe" role="status"></p>
+<script type="module" src="redaction.js"></script>
+</body>
+</html>

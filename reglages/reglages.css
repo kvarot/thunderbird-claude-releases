@@ -1,0 +1,6 @@
+body { max-width: 860px; margin: auto; }
+.boite { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--trait); }
+.boite label { flex: 1 1 260px; margin: 0; }
+.mail { border-top: 1px solid var(--trait); padding: 6px 0; }
+.mail label { margin: 0; }
+#echantillon { max-height: 460px; overflow: auto; margin-bottom: 12px; }

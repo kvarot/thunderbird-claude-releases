@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Réglages : Rédiger avec Claude</title><link rel="stylesheet" href="../commun.css"><link rel="stylesheet" href="reglages.css"></head>
+<body>
+<h1>Rédiger avec Claude : réglages</h1>
+<section>
+  <h2>Connexion</h2>
+  <label for="cle">Clé API Claude</label>
+  <input type="password" id="cle" autocomplete="off" spellcheck="false">
+  <p class="rappel">Thunderbird garde cette clé en clair sur ce PC. Utilise une clé réservée à ce plugin, avec un plafond de dépense mensuel.</p>
+  <label for="modele">Modèle</label>
+  <select id="modele"></select>
+  <p><button id="enregistrer" class="principal">Enregistrer et tester</button></p>
+  <p id="etatCle" class="etat" role="status"></p>
+</section>
+<section>
+  <h2>Boîtes</h2>
+  <p>Coche seulement les boîtes dont les mails peuvent partir chez Claude. Laisse décochées celles qui reçoivent des informations de patients.</p>
+  <div id="boites"></div>
+  <p id="etatBoites" class="etat" role="status"></p>
+</section>
+<section id="apprentissage" hidden>
+  <h2 id="titreApprentissage"></h2>
+  <p id="etatStyle" class="etat" role="status"></p>
+  <button id="arreter" hidden>Arrêter la lecture</button>
+  <div id="choix" hidden>
+    <p id="stats" class="texte"></p>
+    <p class="rappel">Décoche les mails qui citent un patient ou un sujet privé. Seuls les mails cochés partent chez Claude.</p>
+    <p><button id="toutCocher">Tout cocher</button> <button id="toutDecocher">Tout décocher</button></p>
+    <div id="echantillon"></div>
+    <button id="envoyerStyle" class="principal"></button>
+  </div>
+  <div id="blocFiche" hidden>
+    <label for="fiche">Fiche de style. Tes corrections s'enregistrent toutes seules.</label>
+    <textarea id="fiche" rows="16"></textarea>
+    <div class="actions"><button id="enregistrerFiche" class="principal">Enregistrer maintenant</button><button id="fichePrecedente" hidden>Reprendre la fiche précédente</button></div>
+    <p id="etatFiche" class="etat" role="status"></p>
+  </div>
+</section>
+<p id="version" class="doux"></p>
+<script type="module" src="reglages.js"></script>
+</body>
+</html>
