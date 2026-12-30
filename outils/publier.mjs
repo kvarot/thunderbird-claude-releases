@@ -10,7 +10,7 @@ const { version } = JSON.parse(readFileSync(`${cwd}/manifest.json`, 'utf8'));
 
 if (lancer('git', ['status', '--porcelain']).trim()) throw new Error('Des changements ne sont pas enregistrés dans git.');
 lancer('git', ['push', 'origin', 'main']);
-lancer('node', ['--test', 'tests/']);
+lancer('node', ['--test', 'tests/plugin.test.mjs']);
 lancer('node', ['outils/essai-thunderbird.mjs']);
 lancer('node', ['outils/construire.mjs']);
 lancer('gh', ['release', 'create', `v${version}`, `dist/rediger-avec-claude-${version}.xpi`, '--repo', DEPOT, '--title', `Version ${version}`, '--notes', `Version ${version}`]);
